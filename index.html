@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lantana Goes to Santa Barbara 🌊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE0;
+    --sand-dark: #E8DFC8;
+    --ocean: #1A5F7A;
+    --ocean-light: #2E8BA8;
+    --ocean-pale: #D4EBF4;
+    --coral: #E07A5F;
+    --coral-light: #F2C4B8;
+    --kelp: #4A7C59;
+    --kelp-light: #C5DFC9;
+    --ink: #1C2B35;
+    --mist: #6B7F8A;
+    --white: #FFFFFF;
+    --warn-bg: #FFF4E5;
+    --warn-border: #F59E0B;
+    --danger-bg: #FEE8E8;
+    --danger-border: #DC2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ocean);
+    color: var(--white);
+    padding: 3.5rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wave-dots {
+    font-size: 2rem;
+    letter-spacing: 0.3rem;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #A8D8EA;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 1.5rem;
+  }
+  .date-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--sand-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 0.85rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--mist);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    color: var(--ocean);
+    border-bottom-color: var(--ocean);
+  }
+
+  /* SECTIONS */
+  .tab-section { display: none; padding: 1.75rem 1.25rem; max-width: 700px; margin: 0 auto; }
+  .tab-section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--sand-dark);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ocean);
+    margin-bottom: 0.5rem;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ocean-light), var(--coral));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.1rem;
+    padding-left: 0.9rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -1.09rem;
+    top: 0.38rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--ocean-light);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--ocean-light);
+  }
+  .tl-dot.alert { background: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+  .tl-dot.success { background: var(--kelp); box-shadow: 0 0 0 2px var(--kelp); }
+  .tl-time {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--mist);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.15rem;
+  }
+  .tl-title {
+    font-weight: 500;
+    font-size: 0.97rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .tl-body {
+    font-size: 0.88rem;
+    color: var(--mist);
+    line-height: 1.5;
+  }
+
+  /* ALERT BANNERS */
+  .alert-banner {
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .alert-banner.warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+  }
+  .alert-banner.danger {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger-border);
+  }
+  .alert-banner.info {
+    background: var(--ocean-pale);
+    border-left: 4px solid var(--ocean-light);
+  }
+  .alert-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .alert-banner strong { display: block; font-weight: 500; margin-bottom: 0.2rem; font-size: 0.95rem; }
+  .alert-banner p, .alert-banner li { font-size: 0.88rem; color: var(--ink); }
+  .alert-banner ul { padding-left: 1.1rem; margin-top: 0.25rem; }
+  .alert-banner li { margin-bottom: 0.25rem; }
+
+  /* SAFETY OPTIONS */
+  .option-cards { display: flex; flex-direction: column; gap: 0.75rem; }
+  .option-card {
+    background: var(--sand);
+    border: 1px solid var(--sand-dark);
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+  }
+  .option-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 0.25rem;
+  }
+  .option-card p { font-size: 0.88rem; }
+
+  /* MAP EMBED */
+  .map-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1px solid var(--sand-dark);
+  }
+  .map-wrap iframe { display: block; width: 100%; border: none; }
+  .map-placeholder {
+    background: var(--ocean-pale);
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--ocean);
+  }
+  .map-placeholder .icon { font-size: 2rem; }
+  .map-placeholder p { font-size: 0.88rem; font-weight: 500; }
+
+  /* STAYING */
+  .stay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 420px) { .stay-grid { grid-template-columns: 1fr; } }
+  .stay-card {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .stay-header {
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+  .stay-header.hostel { background: var(--kelp); color: var(--white); }
+  .stay-header.hotel { background: var(--ocean); color: var(--white); }
+  .stay-body { padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--mist); }
+  .stay-body strong { color: var(--ink); display: block; margin-bottom: 0.25rem; }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .gallery-cell {
+    aspect-ratio: 1;
+    background: var(--ocean-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--ocean);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-cell:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    font-size: 2.5rem;
+  }
+  .gallery-add {
+    background: var(--sand-dark);
+    color: var(--mist);
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .gallery-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(26,95,122,0.7);
+    color: var(--white);
+    font-size: 0.65rem;
+    text-align: center;
+    padding: 3px 4px;
+    font-weight: 500;
+  }
+
+  /* CONTACT FORM */
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--mist); margin-bottom: 0.35rem; }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    border: 1.5px solid var(--sand-dark);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--ink);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--ocean-light);
+  }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .submit-btn {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    background: var(--ocean);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .submit-btn:hover { background: var(--ocean-light); }
+  .submit-btn:active { transform: scale(0.98); }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--kelp);
+  }
+  .form-success .big-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  /* RA CONTACTS */
+  .ra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  @media (max-width: 380px) { .ra-grid { grid-template-columns: 1fr; } }
+  .ra-card {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .ra-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--ocean-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--ocean);
+    flex-shrink: 0;
+  }
+  .ra-name { font-weight: 500; font-size: 0.88rem; }
+  .ra-phone { font-size: 0.78rem; color: var(--mist); }
+
+  /* SECTION HEADERS */
+  .section-eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--coral);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--mist);
+    border-top: 1px solid var(--sand-dark);
+    margin-top: 2rem;
+  }
+
+  /* SHARE BTN */
+  .share-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .share-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1.5px solid var(--sand-dark);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s;
+  }
+  .share-btn:hover { background: var(--sand); }
+  .share-btn.primary { background: var(--ocean); color: var(--white); border-color: var(--ocean); }
+  .share-btn.primary:hover { background: var(--ocean-light); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="wave-dots">~ ~ ~</span>
+  <h1>Lantana goes to<br><em>Santa Barbara</em></h1>
+  <span class="date-pill">Friday–Sunday · May 8–10</span>
+</div>
+
+<!-- NAV -->
+<nav class="tab-nav" role="navigation" aria-label="Trip sections">
+  <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="switchTab('safety')">Safety</button>
+  <button class="tab-btn" onclick="switchTab('staying')">Lodging</button>
+  <button class="tab-btn" onclick="switchTab('saturday')">Saturday</button>
+  <button class="tab-btn" onclick="switchTab('sunday')">Sunday</button>
+</nav>
+
+<!-- ======= OVERVIEW ======= -->
+<section id="overview" class="tab-section active">
+  <p class="section-eyebrow">The big picture</p>
+  <h2 class="section-title">Weekend in Santa Barbara</h2>
+
+  <div class="alert-banner warn">
+    <span class="alert-icon">⚠️</span>
+    <div>
+      <strong>Important reminders — read these</strong>
+      <ul>
+        <li>You are still bound by Stanford's Fundamental Standard at all times.</li>
+        <li>Stay with a group at ALL times. Use good judgment.</li>
+        <li>The ocean is dangerous. The night is dangerous. <strong>Going in the ocean at night is VERY dangerous.</strong></li>
+        <li>At least one must be present: lifeguard, RAs within sight, or many other people.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert-banner info">
+    <span class="alert-icon">💬</span>
+    <div>
+      <strong>All group communication will be in the #big-trip Telegram channel</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗓 Weekend snapshot</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">Saturday</div>
+        <div class="tl-title">Group breakfast → Botanic Garden → Boat → Beach → Grill dinner</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot success"></div>
+        <div class="tl-time">Sunday</div>
+        <div class="tl-title">Continental breakfast → Checkout → Explore → 2PM bus check-in → 8PM back on campus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📞 RA Contacts</div>
+    <p style="font-size:0.85rem;color:var(--mist);margin-bottom:0.75rem;">Save these NOW before you leave.</p>
+    <div class="ra-grid">
+      <div class="ra-card"><div><div class="ra-name">Ruby</div><div class="ra-phone">360-797-4987</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Brianna <span style="font-size:0.75rem;color:var(--ocean);font-weight:500;">(Hotel RA)</span></div><div class="ra-phone">310-629-6555</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Felicity</div><div class="ra-phone">201-968-7994</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Jack</div><div class="ra-phone">262-226-9830</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Ben</div><div class="ra-phone">858-888-3907</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Tubb</div><div class="ra-phone">210-667-6653</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SATURDAY ======= -->
+<section id="saturday" class="tab-section">
+  <p class="section-eyebrow">Day 1</p>
+  <h2 class="section-title">Saturday</h2>
+
+  <div class="alert-banner danger">
+    <span class="alert-icon">🛥️</span>
+    <div>
+      <strong>BOAT CHECK-IN DEADLINE: 2:45 PM</strong>
+      <p>You MUST be at the dock by 2:45 PM. It's a 15-min walk from the hostel. We have exactly 39 tickets — do not miss this.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 Full Day Schedule</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot success"></div>
+        <div class="tl-time">8:00 – 9:45 AM</div>
+        <div class="tl-title">🍳 Group breakfast at the hostel</div>
+        <div class="tl-body">Hotel guests: arrive by 9AM if not earlier. Making breakfast for 50+ needs everyone's hands. Plan to be up by 8AM if helping cook 😄</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:00 AM</div>
+        <div class="tl-title">🚌 Bus leaves hostel → Santa Barbara Botanic Garden</div>
+        <div class="tl-body">Pack a lunch from hostel supplies (bread, raw ingredients, etc.) or plan a meal out afterward.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10:00 AM – 12:45 PM</div>
+        <div class="tl-title">🌿 Santa Barbara Botanic Garden</div>
+        <div class="tl-body">Want to hike or explore more in the area? You don't have to return on the bus — just plan your own ride back.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">12:45 PM</div>
+        <div class="tl-title">🚌 Bus leaves Botanic Garden</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">1:00 – 2:30 PM</div>
+        <div class="tl-title">🏖 Free time — beach, volleyball, Stearns Wharf, naps</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot alert"></div>
+        <div class="tl-time">2:30 – 4:00 PM</div>
+        <div class="tl-title">⛵ BOAT @ Celebration Cruises of Santa Barbara</div>
+        <div class="tl-body">Check in by 2:45 PM at the pier (15-min walk from hostel). 39 tickets total. Want the 1:15 PM slot? Text RAs RIGHT NOW, no promises.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">4:00 – 6:30 PM</div>
+        <div class="tl-title">🌅 Free time — beach, museums, shopping, whatever</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot success"></div>
+        <div class="tl-time">6:30 – 9:00 PM</div>
+        <div class="tl-title">🍔 The whole house cooks dinner together!</div>
+        <div class="tl-body">Grill time! Burgers, impossible/veggie patties, and possibly s'mores depending on burn ban status 🔥</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">9:00 – 10:30 PM</div>
+        <div class="tl-title">🎲 Board games, study night, pack bags</div>
+        <div class="tl-body">Please go to bed 🙏</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Botanic Garden Map Placeholder -->
+  <div class="card">
+    <div class="card-title">📍 Santa Barbara Botanic Garden</div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3299.3!2d-119.7184!3d34.4593!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e91585b5b5b5b5%3A0x0!2sSanta+Barbara+Botanic+Garden!5e0!3m2!1sen!2sus!4v1"
+        height="220"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Santa Barbara Botanic Garden map">
+      </iframe>
+    </div>
+    <p style="font-size:0.82rem;color:var(--mist);">1212 Mission Canyon Rd, Santa Barbara, CA 93105</p>
+  </div>
+
+  <!-- Boat Map Placeholder -->
+  <div class="card">
+    <div class="card-title">⛵ Celebration Cruises of Santa Barbara</div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d826!2d-119.6937!3d34.4089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e9154e6b0fcf91%3A0x0!2sCelebration+Cruises+Santa+Barbara!5e0!3m2!1sen!2sus!4v1"
+        height="200"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Celebration Cruises map">
+      </iframe>
+    </div>
+    <p style="font-size:0.82rem;color:var(--mist);">On the pier · 15-min walk from hostel · Be there by 2:45 PM</p>
+  </div>
+</section>
+
+<!-- ======= SUNDAY ======= -->
+<section id="sunday" class="tab-section">
+  <p class="section-eyebrow">Day 2</p>
+  <h2 class="section-title">Sunday</h2>
+
+  <div class="alert-banner danger">
+    <span class="alert-icon">🚌</span>
+    <div>
+      <strong>Bus leaves BEFORE 3:00 PM — not 3:01, not 3:05</strong>
+      <p>Check in at Stearns Wharf by 2PM. Luggage loading takes time. We will leave before 3PM. Don't be that person.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 Full Day Schedule</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">8:00 – 9:45 AM</div>
+        <div class="tl-title">🥐 Continental breakfast — make your own!</div>
+        <div class="tl-body">RAs will be out. Be cool and respectful with the space and each other.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot alert"></div>
+        <div class="tl-time">10:00 – 11:00 AM</div>
+        <div class="tl-title">🧹 CLEAN UP TIME</div>
+        <div class="tl-body">We need to check out on time. Everyone participates — no excuses.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">11:00 AM – 2:00 PM</div>
+        <div class="tl-title">🌊 Hang out, explore, have fun!</div>
+        <div class="tl-body">Note: you won't be able to shower before getting on the bus. Plan accordingly.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot alert"></div>
+        <div class="tl-time">2:00 PM SHARP</div>
+        <div class="tl-title">✅ CHECK IN @ Stearns Wharf</div>
+        <div class="tl-body">Arrive with all your luggage ready to load. Bus departs as soon as loading is done — absolutely on the road by 3PM.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot success"></div>
+        <div class="tl-time">~8:00 PM</div>
+        <div class="tl-title">🏠 Back on campus 🎉</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stearns Wharf Map -->
+  <div class="card">
+    <div class="card-title">📍 Stearns Wharf — Bus Pickup</div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d826!2d-119.6856!3d34.4081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e9154ed5a7ad83%3A0x0!2sStearn's+Wharf!5e0!3m2!1sen!2sus!4v1"
+        height="220"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Stearns Wharf map">
+      </iframe>
+    </div>
+    <p style="font-size:0.82rem;color:var(--mist);">Stearns Wharf, Santa Barbara, CA · Check in 2PM · Bus departs before 3PM</p>
+  </div>
+</section>
+
+<!-- ======= STAYING ======= -->
+<section id="staying" class="tab-section">
+  <p class="section-eyebrow">Accommodations</p>
+  <h2 class="section-title">Lodging</h2>
+
+  <div class="stay-grid">
+    <div class="stay-card">
+      <div class="stay-header hostel">🏕 Hostel</div>
+      <div class="stay-body">
+        <strong>ITH Santa Barbara Surf Hostel</strong>
+        121 State St, Santa Barbara, CA 93101<br><br>
+        <a href="https://maps.google.com/?q=ITH+Santa+Barbara+Surf+Hostel" target="_blank" style="color:var(--ocean);font-size:0.82rem;">Open in Maps →</a>
+      </div>
+    </div>
+    <div class="stay-card">
+      <div class="stay-header hotel">🏨 Hotel</div>
+      <div class="stay-body">
+        <strong>La Playa Inn</strong>
+        3750 Modoc Rd, Santa Barbara, CA 93105<br><br>
+        <a href="https://maps.google.com/?q=La+Playa+Inn+Santa+Barbara" target="_blank" style="color:var(--ocean);font-size:0.82rem;">Open in Maps →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.75rem;">
+    <div class="card-title">📍 Hostel Location</div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d826!2d-119.6975!3d34.4142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e9154e0e0e0e0e%3A0x0!2sITH+Santa+Barbara+Surf+Hostel!5e0!3m2!1sen!2sus!4v1"
+        height="200"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="ITH Santa Barbara Surf Hostel map">
+      </iframe>
+    </div>
+    <p style="font-size:0.82rem;color:var(--mist);">ITH Santa Barbara Surf Hostel · 121 State St</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📍 Hotel Location</div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d826!2d-119.7468!3d34.4378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e915a0a0a0a0a0%3A0x0!2sLa+Playa+Inn+Santa+Barbara!5e0!3m2!1sen!2sus!4v1"
+        height="200"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="La Playa Inn map">
+      </iframe>
+    </div>
+    <p style="font-size:0.82rem;color:var(--mist);">La Playa Inn · 3750 Modoc Rd</p>
+  </div>
+
+  <div class="alert-banner info">
+    <span class="alert-icon">🏨</span>
+    <div>
+      <strong>Hotel guests — Saturday breakfast</strong>
+      <p>Please plan to arrive at the hostel by 9AM (earlier is better). Breakfast is a group effort for 50+ people!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SAFETY ======= -->
+<section id="safety" class="tab-section">
+  <p class="section-eyebrow">Rules & expectations</p>
+  <h2 class="section-title">Stay safe, stay smart</h2>
+
+  <div class="alert-banner danger">
+    <span class="alert-icon">🌊</span>
+    <div>
+      <strong>No ocean at night. Rules for daytime too.</strong>
+      <p>Do not go into the ocean at night. During the day, you must have a lifeguard, RAs within sight, OR a crowd of other people present. This is not negotiable.</p>
+    </div>
+  </div>
+
+  <div class="alert-banner warn">
+    <span class="alert-icon">📋</span>
+    <div>
+      <strong>Stanford Fundamental Standard applies</strong>
+      <p>You're representing the dorm and Stanford. Be a responsible adult with common sense.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👥 Group rules</div>
+    <ul style="padding-left:1.1rem;font-size:0.9rem;line-height:1.8;">
+      <li>Stay with your group at ALL times — no solo adventures.</li>
+      <li>Exercise proper judgment about risk before any activity.</li>
+      <li>Going on a self-organized excursion? Awesome — plan it now! But keep RAs updated.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📡 If you go off on your own adventure</div>
+    <p style="font-size:0.88rem;color:var(--mist);margin-bottom:0.75rem;">Choose ONE of these check-in methods:</p>
+    <div class="option-cards">
+      <div class="option-card">
+        <div class="option-num">Option A</div>
+        <p>Have a group representative share their live location with one RA.</p>
+      </div>
+      <div class="option-card">
+        <div class="option-num">Option B</div>
+        <p>Post live photos to <strong>#big-trip</strong> on dorm Telegram with captions showing your location. Every person in the group must appear in at least one photo.</p>
+      </div>
+      <div class="option-card">
+        <div class="option-num">Option C</div>
+        <p>Create a group chat with all 6 RAs + at least one of you. Text updates when transitioning between activities, meal plans, etc.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📞 All 6 RAs</div>
+    <div class="ra-grid">
+      <div class="ra-card"><div><div class="ra-name">Ruby</div><div class="ra-phone">360-797-4987</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Brianna <span style="font-size:0.75rem;color:var(--ocean);font-weight:500;">(Hotel RA)</span></div><div class="ra-phone">310-629-6555</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Felicity</div><div class="ra-phone">201-968-7994</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Jack</div><div class="ra-phone">262-226-9830</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Ben</div><div class="ra-phone">858-888-3907</div></div></div>
+      <div class="ra-card"><div><div class="ra-name">Tubb</div><div class="ra-phone">210-667-6653</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Lantana Dorm · Santa Barbara Trip · May 8–10, 2026</p>
+  <p style="margin-top:0.25rem;">Made with 🌊 by your RAs. Stay whimsy.</p>
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function shareTrip() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Lantana Goes to Santa Barbara',
+        text: 'Our trip hub for the Santa Barbara weekend!',
+        url: window.location.href
+      });
+    } else {
+      copyLink();
+    }
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+      alert('Link copied to clipboard! Share with your group 🌊');
+    });
+  }
+</script>
+</body>
+</html>
